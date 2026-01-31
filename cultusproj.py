@@ -245,7 +245,7 @@ plt.show()
 
 import pandas as pd
 
-# --- 1️⃣ Comparison Table ---
+
 metrics = {
     "Model": ["LSTM", "SARIMAX"],
     "MAE": [mae_lstm, mae_sarimax],
@@ -257,7 +257,7 @@ metrics_df = pd.DataFrame(metrics)
 print("Performance Comparison Table:")
 print(metrics_df)
 
-# --- 2️⃣ Plot Predictions vs Actual ---
+
 plt.figure(figsize=(15,5))
 plt.plot(y_test_seq, label="Actual", color='blue')
 plt.plot(lstm_preds, label="LSTM Predictions", color='orange')
@@ -268,7 +268,7 @@ plt.ylabel("Target")
 plt.legend()
 plt.show()
 
-# --- 3️⃣ Plot LSTM Uncertainty (Confidence Interval) ---
+
 plt.figure(figsize=(15,5))
 plt.plot(y_test_seq, label="Actual", color='blue')
 plt.plot(mean_prediction, label="LSTM Mean Prediction", color='orange')
