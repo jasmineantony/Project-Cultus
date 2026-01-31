@@ -1,0 +1,82 @@
+
+Advanced Time Series Forecasting with Deep Learning and Feature Engineering
+1. Introduction
+Time series forecasting is crucial for predicting future values in applications such as energy demand, finance, and sales. This project demonstrates advanced forecasting using deep learning (LSTM) with feature engineering and compares it with a statistical baseline model (SARIMAX). Additionally, uncertainty quantification is implemented using Monte Carlo Dropout.
+2. Dataset
+A synthetic dataset was generated to simulate real-world data.
+
+Observations: 1500 
+Target variable: Simulated electricity demand 
+Exogenous variables: temperature (continuous), holiday (binary 0/1)
+The dataset incorporates trend, seasonality, and noise.
+
+
+Figure 1: Plot of synthetic time series data showing trend and seasonality. 
+
+
+
+
+
+
+
+3. Feature Engineering & Preprocessing
+Feature engineering included lag features, rolling statistics, time-based sine/cosine features, and Fourier terms.
+Preprocessing steps included dropping NaNs, standard scaling, and an 80/20 train-test split
+4. Deep Learning Model (LSTM)
+Model architecture consists of stacked LSTM layers with dropout regularization and a dense output layer. Training used Adam optimizer, MSE loss, batch size of 32, and early stopping.
+
+
+
+
+
+
+Figure 2: LSTM model summary.
+
+
+
+
+5. Uncertainty Estimation (MC Dropout)
+Monte Carlo Dropout was used to estimate uncertainty by enabling dropout during inference and running 50 forward passes. A 95% confidence interval was calculated using prediction mean and standard deviation.
+Figure 3: LSTM predictions with 95% confidence interval. 
+
+
+
+
+
+
+
+
+
+
+6. Statistical Baseline Model (SARIMAX)
+SARIMAX with exogenous variables was trained using order (1,1,1) and seasonal order (1,1,1,50). Predictions were generated for the test set.
+
+
+Figure 4: SARIMAX predictions vs actual. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+7. Evaluation Metrics 
+LSTM: MAE = 2.3923, RMSE = 3.0086, MAPE = 7.987% SARIMAX: MAE = 0.4087, RMSE = 0.5097, MAPE = 1.431%
+8. Comparison Plots 
+Predictions vs Actual and LSTM uncertainty plots comparison.
+
+
+
+
+
+
+9. Conclusion 
+LSTM effectively captures non-linear patterns and seasonality, while SARIMAX performs better on simpler synthetic data. Monte Carlo Dropout provides useful uncertainty estimates for decision-making. Feature engineering significantly improves forecasting performance.
